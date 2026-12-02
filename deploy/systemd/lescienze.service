@@ -1,0 +1,43 @@
+[Unit]
+Description=Le Scienze — archivio 1968–2010
+Documentation=file:/opt/lescienze/LEGGIMI-SERVER.txt
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lescienze
+Group=lescienze
+WorkingDirectory=/opt/lescienze
+# Le credenziali restano qui (0600 root) e non compaiono in ps.
+EnvironmentFile=-/etc/lescienze.env
+ExecStart=/opt/lescienze/lescienze --quiet
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+
+# Il database è aperto in sola lettura: al servizio non serve scrivere nulla.
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,42 @@
+[Unit]
+Description=Le Scienze — archivio solo testo
+Documentation=file:/opt/lescienze/LEGGIMI.txt
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lescienze
+Group=lescienze
+WorkingDirectory=/opt/lescienze
+EnvironmentFile=/etc/lescienze-solo-testo.env
+ExecStart=/opt/lescienze/lescienze --quiet
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+
+# Il database è aperto in sola lettura: al servizio non serve scrivere.
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

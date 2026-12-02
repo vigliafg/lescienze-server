@@ -1,0 +1,35 @@
+# Caddy come terminator HTTPS davanti a lescienze.
+#
+# Perché serve: service worker e installazione PWA richiedono un contesto
+# sicuro. Su localhost il browser lo concede anche in HTTP; da un altro
+# dispositivo della LAN serve HTTPS (iOS in particolare).
+#
+# Uso:
+#   1. installa Caddy (https://caddyserver.com/docs/install)
+#   2. copia questo file in /etc/caddy/Caddyfile e adatta il nome host
+#   3. systemctl reload caddy
+#   4. aggiungi il nome host in /etc/hosts o nel DNS del router, oppure usa
+#      mDNS: lescienze.local (Avahi sul Pi)
+#
+# Con "tls internal" Caddy crea una CA locale: per evitare l'avviso del
+# browser, installa /var/lib/caddy/.local/share/caddy/pki/authorities/local/root.crt
+# sui dispositivi (su iOS anche in Impostazioni > Generali > Informazioni >
+# Impostazioni attendibilità certificati).
+#
+# Alternativa senza CA locale: Tailscale Serve, che ottiene un certificato
+# valido per il nome *.ts.net del tailnet.
+
+lescienze.local {
+	tls internal
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8765 {
+		# I PDF arrivano in streaming da un'immagine ISO: niente buffering
+		# aggressivo e Range inoltrati così come sono.
+		flush_interval -1
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "same-origin"
+	}
+}

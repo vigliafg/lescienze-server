@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Le Scienze</string>
+    <string name="title_activity_main">Le Scienze</string>
+    <string name="package_name">it.lescienze.archive</string>
+    <string name="custom_url_scheme">it.lescienze.archive</string>
+</resources>

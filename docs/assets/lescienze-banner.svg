@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600" role="img" aria-label="Le Scienze Archive — archivio self-hosted 1968–2010">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#120f0b"/>
+      <stop offset="0.55" stop-color="#17120c"/>
+      <stop offset="1" stop-color="#0d0b08"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glowA"><stop offset="0" stop-color="#e0a94a" stop-opacity="0.30"/><stop offset="1" stop-color="#e0a94a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowB"><stop offset="0" stop-color="#69b7a6" stop-opacity="0.24"/><stop offset="1" stop-color="#69b7a6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#f1e4ca"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e0a94a"/><stop offset="1" stop-color="#e0a94a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1100" height="600" fill="url(#bg)"/>
+  <rect width="1100" height="600" fill="url(#grid)"/>
+  <circle cx="130" cy="90" r="250" fill="url(#glowA)"/>
+  <circle cx="1010" cy="520" r="260" fill="url(#glowB)"/>
+  <circle cx="600" cy="580" r="190" fill="url(#glowA)" opacity="0.35"/>
+
+  <g opacity="0.92">
+    <circle cx="63" cy="108" r="5" fill="#e0a94a"/>
+    <text x="78" y="114" font-family="'DejaVu Sans','Segoe UI',system-ui,sans-serif" font-size="17" font-weight="700" fill="#f3ead9" letter-spacing="0.4">VibeWhisper</text>
+    <text x="78" y="132" font-family="'DejaVu Sans Mono','SF Mono',ui-monospace,monospace" font-size="10" fill="#9b8f7c" letter-spacing="2.2">PORTFOLIO · SELF-HOSTED</text>
+  </g>
+
+  <g>
+    <rect x="900" y="88" width="140" height="30" rx="15" fill="#69b7a6" fill-opacity="0.08" stroke="#69b7a6" stroke-opacity="0.35"/>
+    <text x="970" y="108" text-anchor="middle" font-family="'DejaVu Sans',sans-serif" font-size="10.5" font-weight="700" fill="#9fd8cb" letter-spacing="1.4">OPEN SOURCE</text>
+  </g>
+
+  <g>
+    <rect x="60" y="190" width="122" height="26" rx="13" fill="#e0a94a" fill-opacity="0.10" stroke="#e0a94a" stroke-opacity="0.35"/>
+    <text x="121" y="207" text-anchor="middle" font-family="'DejaVu Sans Mono',monospace" font-size="9.5" font-weight="700" fill="#e8be7a" letter-spacing="1.6">1968 — 2010</text>
+
+    <text x="58" y="292" font-family="Georgia,'Times New Roman',serif" font-size="78" font-weight="700" fill="#f8ecd4" letter-spacing="-2">Le Scienze</text>
+    <text x="61" y="332" font-family="'DejaVu Sans',sans-serif" font-size="21" font-weight="500" fill="#c9b99e">Archivio self-hosted</text>
+
+    <text x="61" y="382" font-family="'DejaVu Sans',sans-serif" font-size="14.5" fill="#9f957f">4.576 articoli · 501 numeri · PDF originali</text>
+    <text x="61" y="404" font-family="'DejaVu Sans',sans-serif" font-size="14.5" fill="#9f957f">Ricerca FTS5, PWA, Raspberry Pi, AI opzionale</text>
+
+    <g font-family="'DejaVu Sans Mono',monospace" font-size="10" font-weight="700">
+      <rect x="61" y="440" width="58" height="28" rx="8" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.10"/>
+      <text x="90" y="458" text-anchor="middle" fill="#d8cbb6">GO</text>
+      <rect x="127" y="440" width="112" height="28" rx="8" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.10"/>
+      <text x="183" y="458" text-anchor="middle" fill="#d8cbb6">SQLITE FTS5</text>
+      <rect x="247" y="440" width="62" height="28" rx="8" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.10"/>
+      <text x="278" y="458" text-anchor="middle" fill="#d8cbb6">PDF</text>
+      <rect x="317" y="440" width="58" height="28" rx="8" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.10"/>
+      <text x="346" y="458" text-anchor="middle" fill="#d8cbb6">PWA</text>
+      <rect x="383" y="440" width="126" height="28" rx="8" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.10"/>
+      <text x="446" y="458" text-anchor="middle" fill="#d8cbb6">RASPBERRY PI</text>
+    </g>
+  </g>
+
+  <g>
+    <rect x="620" y="164" width="420" height="322" rx="18" fill="url(#paper)" stroke="#d9c6a2" stroke-width="1.5"/>
+    <rect x="620" y="164" width="420" height="48" rx="18" fill="#f6ecd8"/>
+    <circle cx="646" cy="188" r="5" fill="#d69a44"/>
+    <circle cx="664" cy="188" r="5" fill="#d9c6a2"/>
+    <circle cx="682" cy="188" r="5" fill="#d9c6a2"/>
+    <rect x="646" y="230" width="368" height="42" rx="10" fill="#fffdf8" stroke="#dcc9a8"/>
+    <text x="664" y="256" font-family="'DejaVu Sans',sans-serif" font-size="13" fill="#8f8068">cerca nell'archivio…</text>
+    <rect x="942" y="238" width="60" height="26" rx="7" fill="#2d261c"/>
+    <text x="972" y="255" text-anchor="middle" font-family="'DejaVu Sans',sans-serif" font-size="11" font-weight="700" fill="#f6ecd8">cerca</text>
+
+    <g font-family="'DejaVu Sans',sans-serif">
+      <rect x="646" y="292" width="368" height="54" rx="9" fill="#fffdf8" stroke="#e7d7ba"/>
+      <rect x="660" y="306" width="28" height="26" rx="5" fill="#efe2c9"/>
+      <text x="674" y="324" text-anchor="middle" font-size="13" fill="#8a6a32">◫</text>
+      <text x="702" y="313" font-size="13" font-weight="700" fill="#3b3226">Fisica · particelle e materia</text>
+      <text x="702" y="331" font-size="11" fill="#9b8c73">1988 · Numero 245 · 6 risultati</text>
+
+      <rect x="646" y="354" width="368" height="54" rx="9" fill="#fffdf8" stroke="#e7d7ba"/>
+      <rect x="660" y="368" width="28" height="26" rx="5" fill="#efe2c9"/>
+      <text x="674" y="386" text-anchor="middle" font-size="13" fill="#8a6a32">◫</text>
+      <text x="702" y="375" font-size="13" font-weight="700" fill="#3b3226">Spazio · missioni e pianeti</text>
+      <text x="702" y="393" font-size="11" fill="#9b8c73">2004 · Numero 430 · 12 risultati</text>
+
+      <rect x="646" y="416" width="368" height="54" rx="9" fill="#fffdf8" stroke="#e7d7ba"/>
+      <rect x="660" y="430" width="28" height="26" rx="5" fill="#efe2c9"/>
+      <text x="674" y="448" text-anchor="middle" font-size="13" fill="#8a6a32">◫</text>
+      <text x="702" y="437" font-size="13" font-weight="700" fill="#3b3226">Biologia · cellule e cervello</text>
+      <text x="702" y="455" font-size="11" fill="#9b8c73">1999 · Numero 373 · 9 risultati</text>
+    </g>
+
+    <rect x="646" y="486" width="368" height="1" fill="#dcc9a8"/>
+    <text x="646" y="510" font-family="'DejaVu Sans Mono',monospace" font-size="10" fill="#8f8068">4.576 articoli indicizzati · 0,13–0,55 s</text>
+  </g>
+
+  <rect x="60" y="520" width="1090" height="1" fill="url(#line)" opacity="0.55"/>
+  <text x="60" y="552" font-family="'DejaVu Sans Mono',monospace" font-size="10.5" fill="#8d816e" letter-spacing="1.2">GO · SQLITE FTS5 · PDF IN STREAMING · PWA · RASPBERRY PI</text>
+  <text x="1040" y="552" text-anchor="end" font-family="'DejaVu Sans Mono',monospace" font-size="10.5" fill="#8d816e" letter-spacing="1.2">v0.2.4</text>
+</svg>

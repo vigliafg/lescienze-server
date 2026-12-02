@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="600" viewBox="0 0 820 600" role="img" aria-label="Le Scienze Archive — archivio self-hosted 1968–2010">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#120f0b"/>
+      <stop offset="0.55" stop-color="#17120c"/>
+      <stop offset="1" stop-color="#0d0b08"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glowA"><stop offset="0" stop-color="#e0a94a" stop-opacity="0.30"/><stop offset="1" stop-color="#e0a94a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowB"><stop offset="0" stop-color="#69b7a6" stop-opacity="0.24"/><stop offset="1" stop-color="#69b7a6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e0a94a"/><stop offset="1" stop-color="#e0a94a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="820" height="600" fill="url(#bg)"/>
+  <rect width="820" height="600" fill="url(#grid)"/>
+  <circle cx="90" cy="90" r="220" fill="url(#glowA)"/>
+  <circle cx="760" cy="510" r="230" fill="url(#glowB)"/>
+
+  <g opacity="0.92">
+    <circle cx="50" cy="58" r="5" fill="#e0a94a"/>
+    <text x="64" y="64" font-family="'DejaVu Sans','Segoe UI',system-ui,sans-serif" font-size="16" font-weight="700" fill="#f3ead9" letter-spacing="0.4">VibeWhisper</text>
+    <text x="64" y="82" font-family="'DejaVu Sans Mono','SF Mono',ui-monospace,monospace" font-size="9.5" fill="#9b8f7c" letter-spacing="2">PORTFOLIO · SELF-HOSTED</text>
+  </g>
+
+  <g>
+    <rect x="50" y="140" width="118" height="25" rx="12.5" fill="#e0a94a" fill-opacity="0.10" stroke="#e0a94a" stroke-opacity="0.35"/>
+    <text x="109" y="156" text-anchor="middle" font-family="'DejaVu Sans Mono',monospace" font-size="9" font-weight="700" fill="#e8be7a" letter-spacing="1.4">1968 — 2010</text>
+
+    <text x="48" y="245" font-family="Georgia,'Times New Roman',serif" font-size="72" font-weight="700" fill="#f8ecd4" letter-spacing="-2">Le Scienze</text>
+    <text x="51" y="282" font-family="'DejaVu Sans',sans-serif" font-size="19" font-weight="500" fill="#c9b99e">Archivio self-hosted</text>
+
+    <text x="51" y="326" font-family="'DejaVu Sans',sans-serif" font-size="13.5" fill="#9f957f">4.576 articoli · 501 numeri · PDF originali</text>
+    <text x="51" y="347" font-family="'DejaVu Sans',sans-serif" font-size="13.5" fill="#9f957f">Ricerca FTS5, PWA, Raspberry Pi, AI opzionale</text>
+  </g>
+
+  <g font-family="'DejaVu Sans Mono',monospace" font-size="9.5" font-weight="700">
+    <rect x="51" y="386" width="54" height="27" rx="8" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.10"/>
+    <text x="78" y="404" text-anchor="middle" fill="#d8cbb6">GO</text>
+    <rect x="113" y="386" width="106" height="27" rx="8" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.10"/>
+    <text x="166" y="404" text-anchor="middle" fill="#d8cbb6">SQLITE FTS5</text>
+    <rect x="227" y="386" width="54" height="27" rx="8" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.10"/>
+    <text x="254" y="404" text-anchor="middle" fill="#d8cbb6">PDF</text>
+    <rect x="289" y="386" width="54" height="27" rx="8" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.10"/>
+    <text x="316" y="404" text-anchor="middle" fill="#d8cbb6">PWA</text>
+    <rect x="351" y="386" width="118" height="27" rx="8" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.10"/>
+    <text x="410" y="404" text-anchor="middle" fill="#d8cbb6">RASPBERRY PI</text>
+  </g>
+
+  <g>
+    <rect x="50" y="442" width="720" height="86" rx="14" fill="#fffaf0" stroke="#d9c6a2" stroke-width="1.2"/>
+    <rect x="66" y="458" width="688" height="34" rx="8" fill="#fffdf8" stroke="#dcc9a8"/>
+    <text x="82" y="480" font-family="'DejaVu Sans',sans-serif" font-size="12" fill="#8f8068">cerca nell'archivio…</text>
+    <text x="66" y="514" font-family="'DejaVu Sans Mono',monospace" font-size="9" fill="#8f8068">4.576 articoli · 501 numeri · ricerca in 0,13–0,55 s</text>
+  </g>
+
+  <rect x="50" y="548" width="770" height="1" fill="url(#line)" opacity="0.55"/>
+  <text x="50" y="574" font-family="'DejaVu Sans Mono',monospace" font-size="9.5" fill="#8d816e" letter-spacing="1">GO · SQLITE FTS5 · PDF · PWA · RASPBERRY PI</text>
+  <text x="770" y="574" text-anchor="end" font-family="'DejaVu Sans Mono',monospace" font-size="9.5" fill="#8d816e" letter-spacing="1">v0.2.4</text>
+</svg>

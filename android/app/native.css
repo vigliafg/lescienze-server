@@ -1,0 +1,114 @@
+/* Stili specifici dell'app Android (primo avvio e safe area). */
+
+.setup-wrap {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: calc(18px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
+  background: #f6f2ea;
+  color: #1a1712;
+  font-family: Georgia, 'Times New Roman', serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.setup-brand {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid #b0141c;
+  padding-bottom: 10px;
+  margin-bottom: 22px;
+}
+.setup-brand span { font-size: 22px; font-weight: 700; }
+.setup-brand em {
+  font-style: normal;
+  font-size: 12px;
+  color: #6b6257;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.setup-card {
+  width: 100%;
+  max-width: 520px;
+  box-sizing: border-box;
+  background: #fffdf9;
+  border: 1px solid #e2d9c9;
+  border-radius: 10px;
+  padding: 24px 22px;
+}
+.setup-card h1 { font-size: 30px; margin: 0 0 10px; line-height: 1.15; }
+.setup-card p { line-height: 1.5; font-size: 16px; margin: 0 0 10px; }
+.setup-card label {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #6b6257;
+}
+.setup-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  font-size: 16px;
+  font-family: inherit;
+  border: 1px solid #cfc5b4;
+  border-radius: 6px;
+  background: #fff;
+  color: #1a1712;
+}
+details summary {
+  cursor: pointer;
+  margin-top: 14px;
+  font-size: 14px;
+  color: #8a2b2f;
+}
+.setup-btn {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px;
+  font-size: 17px;
+  font-family: inherit;
+  background: #b0141c;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+}
+.setup-btn:disabled { opacity: .55; }
+.setup-progress { margin-top: 18px; }
+.setup-progress .bar {
+  height: 10px;
+  background: #e7dfd0;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.setup-progress .bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #b0141c;
+  transition: width .2s linear;
+}
+.setup-progress p { font-size: 14px; color: #6b6257; margin: 8px 0 0; }
+
+.setup-error {
+  margin-top: 14px;
+  color: #8f1d1d;
+  background: #f7e4e2;
+  border: 1px solid #e7c3bf;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.setup-hint { font-size: 13px; color: #6b6257; margin-top: 16px; line-height: 1.45; }
+.setup-card .setup-hint { margin: 20px 0 0; }
+.setup-hint code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+
+/* La topbar resta sotto la barra di stato del telefono. */
+.topbar { padding-top: env(safe-area-inset-top); }

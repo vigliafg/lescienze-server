@@ -1,0 +1,13 @@
+{
+  "appId": "it.lescienze.archive",
+  "appName": "Le Scienze",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  }
+}

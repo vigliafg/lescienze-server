@@ -1,0 +1,29 @@
+/bin/
+/dist/
+/lescienze
+*.exe
+*.test
+*.out
+*.iso
+*.db
+/data/
+/media/
+/covers/
+
+# Android (generato)
+android/node_modules/
+android/www/
+android/android/.gradle/
+android/android/build/
+android/android/app/build/
+android/android/local.properties
+android/android/keystore.properties
+android/android/*.jks
+android/android/*.keystore
+android/android/app/src/main/assets/public/
+android/android/app/src/main/assets/capacitor.config.json
+
+# Chiavi e cache locali (mai nel repository)
+llm.key
+llm.env
+/cache/

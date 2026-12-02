@@ -1,0 +1,36 @@
+Le Scienze — pacchetto server
+==============================
+
+Questo pacchetto è pensato per un server sempre acceso (Raspberry Pi,
+mini PC, NAS Linux). Contiene il solo eseguibile e i file di esempio per
+avviarlo come servizio.
+
+  lescienze                 server, binario statico
+  lescienze.env.example     variabili di avvio da adattare
+  LEGGIMI-SERVER.txt        questo file
+
+Installazione consigliata
+-------------------------
+  sudo install -m 0755 lescienze /opt/lescienze/lescienze
+  sudo mkdir -p /opt/lescienze/data /opt/lescienze/media
+  sudo cp data/library.db /opt/lescienze/data/     # database
+  sudo cp archivio.iso /opt/lescienze/media/       # PDF (opzionale)
+
+La guida completa per Raspberry Pi, con unità systemd, utente dedicato e
+HTTPS, è nel repository del progetto (docs/raspberry-pi.md).
+
+Avvio manuale
+-------------
+  ./lescienze --db data/library.db --iso media/archivio.iso \
+              --host 0.0.0.0 --user famiglia --pass SCEGLI-UNA-PASSWORD
+
+Poi apri http://IP-del-server:8765. Metti il servizio dietro HTTPS se lo
+esponi fuori dalla rete di casa: senza HTTPS la PWA non si installa e la
+password Basic Auth viaggia in chiaro.
+
+Modalità solo testo
+-------------------
+Ometti --iso e --pdf-dir: ricerca, articoli e copertine restano attivi,
+i comandi PDF spariscono.
+
+Licenza del codice: MIT. I contenuti dell'archivio restano privati.

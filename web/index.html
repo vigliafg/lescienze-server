@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le Scienze — Archivio 1968–2010</title>
+<script>
+/* Classi iOS prima del primo paint: safe area e modalità standalone. */
+(function () {
+  var d = document.documentElement;
+  var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) d.classList.add('ios');
+  if (navigator.standalone === true ||
+      (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) {
+    d.classList.add('standalone');
+  }
+})();
+</script>
+<meta name="description" content="Motore di ricerca dell'archivio completo de Le Scienze: 501 numeri, 4.576 articoli, 1968–2010.">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#b0141c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Le Scienze">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#app">Vai ai contenuti</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/" aria-label="Le Scienze, home">
+      <span class="brand-title">Le Scienze</span>
+      <span class="brand-sub">Archivio 1968–2010</span>
+    </a>
+    <nav class="mainnav" id="mainnav">
+      <a href="#/cerca">Ricerca</a>
+      <a href="#/volumi">Tutti i volumi</a>
+      <a href="#/autori">Autori</a>
+      <a href="#/categorie">Categorie</a>
+      <a href="#/ai">AI</a>
+      <a href="#/info">Il progetto</a>
+    </nav>
+    <button class="menubtn" id="menubtn" aria-label="Apri il menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-title small">Le Scienze</span>
+      <p>Archivio storico 1968–2010 · 501 numeri · 4.576 articoli</p>
+    </div>
+    <div class="footer-links">
+      <a href="#/info">Come funziona</a>
+      <a href="#/volumi">Sfoglia i numeri</a>
+      <a href="#/cerca">Cerca nell'archivio</a>
+    </div>
+    <p class="footer-note">Clone non commerciale del motore di ricerca allegato ai DVD
+      “Le Scienze — 500 Numeri”. I contenuti appartengono ai rispettivi titolari.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>

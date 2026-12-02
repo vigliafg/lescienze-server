@@ -1,0 +1,92 @@
+apply plugin: 'com.android.application'
+
+// Versione unica: go/VERSION. Il versionCode deriva dalla semver, così ogni
+// release installa sopra la precedente.
+def appVersion = "0.1.0"
+def versionFile = rootProject.file("../../VERSION")
+if (versionFile.exists()) appVersion = versionFile.text.trim()
+def versionCodeValue = 1
+def vm = (appVersion =~ /^(\d+)\.(\d+)\.(\d+)/)
+if (vm.matches()) {
+    versionCodeValue = vm.group(1).toInteger() * 10000 + vm.group(2).toInteger() * 100 + vm.group(3).toInteger()
+}
+
+// Firma release: variabili d'ambiente (CI) oppure keystore.properties locale.
+def keystoreProps = new Properties()
+def keystorePropsFile = rootProject.file("keystore.properties")
+if (keystorePropsFile.exists()) {
+    keystoreProps.load(new FileInputStream(keystorePropsFile))
+}
+def ksStore = System.getenv("LESCIENZE_KEYSTORE") ?: keystoreProps.getProperty("storeFile")
+def ksStorePass = System.getenv("LESCIENZE_STORE_PASSWORD") ?: keystoreProps.getProperty("storePassword")
+def ksAlias = System.getenv("LESCIENZE_KEY_ALIAS") ?: keystoreProps.getProperty("keyAlias")
+def ksKeyPass = System.getenv("LESCIENZE_KEY_PASSWORD") ?: keystoreProps.getProperty("keyPassword")
+def hasSigning = ksStore && ksStorePass && ksAlias && ksKeyPass
+
+android {
+    namespace "it.lescienze.archive"
+    compileSdk rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "it.lescienze.archive"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode versionCodeValue
+        versionName appVersion
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        if (hasSigning) {
+            release {
+                storeFile file(ksStore)
+                storePassword ksStorePass
+                keyAlias ksAlias
+                keyPassword ksKeyPass
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (hasSigning) {
+                signingConfig signingConfigs.release
+            }
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    // SQLite 3.46+ con FTS5: quello di sistema su Android non include FTS5.
+    implementation "androidx.sqlite:sqlite-bundled:2.7.1"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

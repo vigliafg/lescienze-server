@@ -1,0 +1,67 @@
+Le Scienze — Archivio 1968–2010
+================================
+
+Questo pacchetto contiene il programma che serve l'archivio: ricerca
+full-text, lettura degli articoli, copertine e, se presente, i PDF
+originali.
+
+Contenuto
+---------
+  lescienze            il server (un solo eseguibile, nessuna installazione)
+  avvia-lescienze.*    launcher che apre il browser
+  LEGGIMI.txt          questo file
+
+Avvio rapido
+------------
+1. Metti il database accanto al programma, in una cartella "data":
+
+     data/library.db
+
+   Se hai anche le copertine, mettile in "data/copertine/" oppure in
+   "copertine/" accanto al programma.
+
+2. Avvia:
+
+     ./lescienze --db data/library.db
+
+   e apri http://127.0.0.1:8765 nel browser. In alternativa usa il
+   launcher, che apre il browser da solo.
+
+Con i PDF
+---------
+Indica l'immagine ISO (consigliato, un solo file) oppure una cartella:
+
+     ./lescienze --db data/library.db --iso archivio.iso
+     ./lescienze --db data/library.db --pdf-dir /percorso/ai/pdf
+
+L'ISO viene letta direttamente: non serve montarla né estrarre i PDF.
+
+Solo testo
+----------
+Senza --iso e senza --pdf-dir il programma funziona in modalità solo
+testo: ricerca, articoli e copertine restano disponibili, i comandi PDF
+spariscono dall'interfaccia.
+
+Accesso dalla rete di casa
+--------------------------
+     ./lescienze --db data/library.db --iso archivio.iso \
+                 --host 0.0.0.0 --user famiglia --pass SCEGLI-UNA-PASSWORD
+
+Poi apri http://IP-del-computer:8765 da un altro dispositivo. Su una rete
+non fidate metti il programma dietro HTTPS (vedi la guida per Raspberry
+Pi): senza HTTPS il browser non installa la PWA e la password Basic Auth
+viaggia in chiaro.
+
+Altre opzioni
+-------------
+     ./lescienze --help
+     ./lescienze --version
+
+Note
+----
+- Windows: il primo avvio può chiedere di consentire l'accesso alla rete.
+- macOS: se il sistema blocca l'eseguibile non firmato, usa
+  tasto destro > Apri, oppure Impostazioni > Privacy e sicurezza.
+- I dati (database, copertine, ISO) non sono inclusi in questo pacchetto.
+
+Licenza del codice: MIT. I contenuti dell'archivio restano privati.
