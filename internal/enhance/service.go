@@ -837,6 +837,10 @@ func splitParagraphs(s string) []string {
 	return out
 }
 
+// minCleanParagraphRunes is the average output paragraph length below which a
+// response with many more paragraphs than the original looks fragmented.
+const minCleanParagraphRunes = 120
+
 func validateClean(in, out string) error {
 	out = strings.TrimSpace(out)
 	if out == "" {
@@ -853,8 +857,17 @@ func validateClean(in, out string) error {
 	}
 	pin := len(splitParagraphs(in))
 	pout := len(splitParagraphs(out))
-	if pin > 1 && (pout < pin/2 || pout > pin*2) {
-		return fmt.Errorf("paragrafi incoerenti (%d → %d)", pin, pout)
+	if pin > 1 {
+		if pout < pin/2 {
+			return fmt.Errorf("paragrafi incoerenti (%d → %d)", pin, pout)
+		}
+		// L'OCR può consegnare blocchi con pochi paragrafi molto lunghi: la
+		// pulizia può ricostruire gli a capo mancanti e produrne di più.
+		// Rifiutiamo solo la frammentazione in righe brevi, tipica di un
+		// elenco o di una riscrittura.
+		if pout > pin*2 && ro/pout < minCleanParagraphRunes {
+			return fmt.Errorf("paragrafi incoerenti (%d → %d)", pin, pout)
+		}
 	}
 	return nil
 }

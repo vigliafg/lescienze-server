@@ -1,6 +1,6 @@
 # Limiti noti
 
-Stato alla versione 0.2.4 (2 dicembre 2026). Sono limiti
+Stato alla versione 0.2.5 (5 dicembre 2026). Sono limiti
 accettati o verifiche ancora da fare sul campo, non difetti nascosti.
 
 ## Piattaforme

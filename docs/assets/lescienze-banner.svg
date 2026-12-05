@@ -97,5 +97,5 @@
 
   <rect x="60" y="520" width="1090" height="1" fill="url(#line)" opacity="0.55"/>
   <text x="60" y="552" font-family="'DejaVu Sans Mono',monospace" font-size="10.5" fill="#8d816e" letter-spacing="1.2">GO · SQLITE FTS5 · PDF IN STREAMING · PWA · RASPBERRY PI</text>
-  <text x="1040" y="552" text-anchor="end" font-family="'DejaVu Sans Mono',monospace" font-size="10.5" fill="#8d816e" letter-spacing="1.2">v0.2.4</text>
+  <text x="1040" y="552" text-anchor="end" font-family="'DejaVu Sans Mono',monospace" font-size="10.5" fill="#8d816e" letter-spacing="1.2">v0.2.5</text>
 </svg>

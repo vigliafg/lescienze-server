@@ -128,7 +128,10 @@ func (p *OpenRouter) Clean(ctx context.Context, text string) (string, error) {
 		System:      cleanSystem,
 		User:        text,
 		Temperature: 0.1,
-		MaxTokens:   8192,
+		// I modelli con reasoning spendono parte del budget prima di scrivere
+		// il testo: 8192 token troncano le risposte lunghe e la pulizia
+		// fallisce per lunghezza.
+		MaxTokens: 16384,
 	})
 }
 
