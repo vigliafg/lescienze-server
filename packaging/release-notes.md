@@ -5,10 +5,14 @@ originali.
 
 ## Novità in questa versione
 
-- **Due modelli AI distinti**: uno veloce per la pulizia OCR e la vision
-  (`meta/muse-spark-1.3-contributor`), uno editoriale per aggiornamento e
-  note (`openai/gpt-oss-120b`). Le figure usano il modello image
-  confermato.
+- **Nuovo modello di testo predefinito**: la pulizia OCR e il
+  riconoscimento delle figure usano `openai/gpt-6-luna`; il precedente
+  `meta/muse-spark-1.3-contributor` è stato ritirato da OpenRouter e
+  restituiva 404. Il modello editoriale resta `openai/gpt-oss-120b`, le
+  figure usano `black-forest-labs/flux-3-image-klein`.
+- **Tariffe aggiornate**: il fallback offline include i prezzi di
+  `gpt-6-luna` ($0.10/$0.50 per milione di token, ricerca web $0.01 per
+  chiamata), quindi la stima dei costi resta corretta anche senza rete.
 - **Stima dei costi per articolo** con i due modelli, le tariffe correnti,
   la ricerca web e il totale; **costo effettivo** riportato dal provider a
   fine lavorazione.

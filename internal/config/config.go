@@ -73,7 +73,7 @@ func newFlagSet(cfg *Config) *flag.FlagSet {
 	fs.StringVar(&cfg.LLMURL, "llm-url", envOr("LESCIENZE_LLM_URL", "https://openrouter.ai/api/v1"), "endpoint LLM OpenAI-compatibile")
 	fs.StringVar(&cfg.LLMKey, "llm-key", envOr("LESCIENZE_LLM_KEY", os.Getenv("OPENROUTER_API_KEY")), "chiave API del provider, gestita dall'amministratore (mai nei log)")
 	fs.StringVar(&cfg.LLMKeyFile, "llm-key-file", envOr("LESCIENZE_LLM_KEY_FILE", "llm.key"), "file della chiave API, scrivibile dall'onboarding")
-	fs.StringVar(&cfg.LLMModel, "llm-model", envOr("LESCIENZE_LLM_MODEL", "meta/muse-spark-1.3-contributor"), "modello veloce per pulizia OCR e vision")
+	fs.StringVar(&cfg.LLMModel, "llm-model", envOr("LESCIENZE_LLM_MODEL", "openai/gpt-6-luna"), "modello veloce per pulizia OCR e vision")
 	fs.StringVar(&cfg.EditorModel, "llm-editor-model", envOr("LESCIENZE_LLM_EDITOR_MODEL", "openai/gpt-oss-120b"), "modello editoriale per aggiornamento e note")
 	fs.StringVar(&cfg.ImageModel, "image-model", envOr("LESCIENZE_IMAGE_MODEL", "black-forest-labs/flux-3-image-klein"), "modello immagini 1K")
 	fs.Float64Var(&cfg.ImagePrice, "image-price", envFloat("LESCIENZE_IMAGE_PRICE", 0.008), "prezzo in USD per figura quando il provider non lo pubblica")

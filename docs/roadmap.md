@@ -50,7 +50,7 @@ lettura e il testo migliorato vive in una cache separata.
 Equivalenti `LESCIENZE_LLM_URL`, `LESCIENZE_LLM_MODEL`, ecc.
 
 Il provider previsto è **OpenRouter** (`https://openrouter.ai/api/v1`),
-con modello di testo `meta/muse-spark-1.3-contributor` e modello immagini
+con modello di testo `openai/gpt-6-luna` e modello immagini
 **FLUX 3 Image Klein** (`black-forest-labs/flux-3-image-klein`, Images API, 1K). Il testo
 lascia la LAN: la funzione è spenta senza chiave e la UI lo dichiara. Un
 endpoint locale resta supportato cambiando `--llm-url`.

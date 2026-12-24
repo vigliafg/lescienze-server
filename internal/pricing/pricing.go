@@ -323,6 +323,7 @@ var fallback = map[string]Model{
 	"meta/muse-spark-1.3-contributor":      {ID: "meta/muse-spark-1.3-contributor", Prompt: 0.0000001, Completion: 0.0000002, WebSearch: 0.0025},
 	"meta/muse-spark-1.3":                  {ID: "meta/muse-spark-1.3", Prompt: 0.00000125, Completion: 0.00000425, WebSearch: 0.0025},
 	"meta/muse-spark-open":                 {ID: "meta/muse-spark-open", Prompt: 0.00000125, Completion: 0.00000425},
+	"openai/gpt-6-luna":                    {ID: "openai/gpt-6-luna", Prompt: 0.0000001, Completion: 0.0000005, WebSearch: 0.01},
 	"black-forest-labs/flux-3-image-klein": {ID: "black-forest-labs/flux-3-image-klein", ImagePerImage: DefaultImagePrice},
 }
 

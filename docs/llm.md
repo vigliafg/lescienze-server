@@ -110,7 +110,7 @@ versione a pagamento; chiederne meno riusa quella esistente.
 
 | Ruolo | Modello OpenRouter |
 |---|---|
-| Pulizia OCR e riconoscimento figure (vision) | `meta/muse-spark-1.3-contributor` |
+| Pulizia OCR e riconoscimento figure (vision) | `openai/gpt-6-luna` |
 | Aggiornamento e note (editoriale) | `openai/gpt-oss-120b` |
 | Immagini 1K | `black-forest-labs/flux-3-image-klein` |
 
